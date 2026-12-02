@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-test-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build CLI, library, and Visual Inspector UI
+        run: npm run build
+
+      - name: Run Vitest + Playwright integration suite
+        run: npm test
+
+      - name: Self-scan demo store and run SkillGuard strict audit
+        shell: bash
+        run: |
+          node examples/demo-store/server.mjs --port 3456 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3456/api/products >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+          node dist/cli.js scan http://127.0.0.1:3456 --out ./agent-pack
+          node dist/cli.js audit ./agent-pack/SKILL.md --strict
+          npx tsc --noEmit --target ES2023 --module ESNext --moduleResolution Bundler --skipLibCheck --esModuleInterop agent-pack/mcp-server.ts
