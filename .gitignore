@@ -1,0 +1,7 @@
+node_modules/
+dist/
+agent-pack/
+*.webm
+.tmp/
+.DS_Store
+coverage/

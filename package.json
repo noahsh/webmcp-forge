@@ -1,0 +1,82 @@
+{
+  "name": "webmcp-forge",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Compile any web app into a typed WebMCP server, llms.txt, and security-audited SKILL.md in one command.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noahsh/webmcp-forge.git"
+  },
+  "homepage": "https://github.com/noahsh/webmcp-forge#readme",
+  "bugs": {
+    "url": "https://github.com/noahsh/webmcp-forge/issues"
+  },
+  "bin": {
+    "webmcp-forge": "./bin/webmcp-forge.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "webmcp",
+    "model-context-protocol",
+    "ai-agents",
+    "playwright",
+    "llms-txt",
+    "skill-md",
+    "security",
+    "cli"
+  ],
+  "scripts": {
+    "build:cli": "tsup",
+    "build:ui": "vite build --config vite.config.ui.ts",
+    "build": "npm run build:cli && npm run build:ui",
+    "dev:ui": "vite --config vite.config.ui.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo:server": "node examples/demo-store/server.mjs",
+    "capture:demo": "node scripts/capture-demo.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "commander": "^15.1.0",
+    "express": "^5.3.0",
+    "picocolors": "^1.1.1",
+    "playwright": "^1.65.2",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
