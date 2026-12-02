@@ -1,0 +1,8 @@
+node_modules
+dist
+agent-pack
+.git
+assets
+.tmp
+coverage
+*.webm
