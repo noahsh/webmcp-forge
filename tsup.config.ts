@@ -4,7 +4,7 @@ export default defineConfig([
   {
     entry: { cli: 'src/cli/index.ts' },
     format: ['esm'],
-    target: 'node22',
+    target: 'node20',
     platform: 'node',
     bundle: true,
     splitting: false,
@@ -26,7 +26,7 @@ export default defineConfig([
   {
     entry: { index: 'src/index.ts' },
     format: ['esm'],
-    target: 'node22',
+    target: 'node20',
     platform: 'node',
     dts: true,
     bundle: true,

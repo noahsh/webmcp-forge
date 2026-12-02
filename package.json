@@ -13,7 +13,7 @@
     "url": "https://github.com/noahsh/webmcp-forge/issues"
   },
   "bin": {
-    "webmcp-forge": "./bin/webmcp-forge.js"
+    "webmcp-forge": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -24,30 +24,32 @@
     }
   },
   "files": [
-    "bin",
     "dist",
-    "examples",
-    "LICENSE",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=20.0.0"
   },
   "keywords": [
     "mcp",
     "webmcp",
-    "model-context-protocol",
-    "ai-agents",
-    "playwright",
     "llms-txt",
-    "skill-md",
+    "ai-agents",
+    "claude-code",
+    "opencode",
+    "cursor",
+    "playwright",
     "security",
+    "model-context-protocol",
+    "skill-md",
     "cli"
   ],
   "scripts": {
     "build:cli": "tsup",
     "build:ui": "vite build --config vite.config.ui.ts",
     "build": "npm run build:cli && npm run build:ui",
+    "prepublishOnly": "npm run typecheck && npm run build",
     "dev:ui": "vite --config vite.config.ui.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
