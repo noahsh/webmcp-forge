@@ -4,8 +4,9 @@
 
 [![CI](https://github.com/noahsh/webmcp-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/noahsh/webmcp-forge/actions/workflows/ci.yml)
 [![Release v0.1.0](https://img.shields.io/badge/Release-v0.1.0-2563EB?style=flat-square)](https://github.com/noahsh/webmcp-forge/releases/tag/v0.1.0)
+[![Glama MCP Server](https://glama.ai/mcp/servers/@noahsh/webmcp-forge/badges/score.svg)](https://glama.ai/mcp/servers/@noahsh/webmcp-forge)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Node 22+](https://img.shields.io/badge/Node-22%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Node 20+](https://img.shields.io/badge/Node-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-111827?style=flat-square)](https://modelcontextprotocol.io/)
 [![SkillGuard Verified](https://img.shields.io/badge/SkillGuard-12%20Rules-059669?style=flat-square)](./src/security/rules.ts)
 [![MIT License](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE)
@@ -36,7 +37,7 @@ Vision loops burn thousands of screenshot & HTML tokens on every click, while st
 
 ## 1-Line Quickstarts
 
-Requires **Node.js 22+** and Playwright Chromium (`npx playwright install chromium`).
+Requires **Node.js 20+** and Playwright Chromium (`npx playwright install chromium`). Listed on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/@noahsh/webmcp-forge) and testable with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### Compile Any Site or Localhost Dev Server
 
